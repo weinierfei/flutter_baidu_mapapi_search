@@ -136,6 +136,17 @@ public class HandlersFactory {
         }
     }
 
+    /**
+     * 仅在检索已使用过时清理。未使用时不能为了销毁而新建实例：
+     * Flywear Google 渠道不打包百度 SDK，创建 handler 会抛 NoClassDefFoundError。
+     */
+    public static void destroyIfInitialized() {
+        HandlersFactory instance = sInstance;
+        if (null != instance) {
+            instance.destroy();
+        }
+    }
+
     public void destroy() {
         Iterator itr = methodHandlerMap.values().iterator();
         MethodChannelHandler methodChannelHandler;

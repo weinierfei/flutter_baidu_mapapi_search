@@ -81,6 +81,6 @@ public class FlutterBmfsearchPlugin implements FlutterPlugin, MethodCallHandler 
             return;
         }
         ownerMessenger = null;
-        HandlersFactory.getInstance().destroy();
+        HandlersFactory.destroyIfInitialized();
     }
 }
