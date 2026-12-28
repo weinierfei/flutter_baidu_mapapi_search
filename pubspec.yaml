@@ -15,7 +15,10 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  flutter_baidu_mapapi_base: ^4.0.1+1
+  flutter_baidu_mapapi_base:
+    git:
+      url: https://github.com/weinierfei/flutter_baidu_mapapi_base.git
+      ref: 7e8fa70c33402293e1fd8facb781a9487519a5de
 
 dev_dependencies:
   flutter_test:

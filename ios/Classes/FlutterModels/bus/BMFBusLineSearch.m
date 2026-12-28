@@ -22,13 +22,6 @@
     if (self.busLineUid) {
         option.busLineUid = self.busLineUid;
     }
-    if (self.startUid) {
-        option.startUid = self.startUid;
-    }
-    if (self.endUid) {
-        option.endUid = self.endUid;
-    }
-    option.languageType = (int)self.languageType;
     return option;
 }
 

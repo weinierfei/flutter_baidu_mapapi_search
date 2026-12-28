@@ -17,7 +17,7 @@ A new Flutter plugin for BaiduMap search.
   s.public_header_files = 'Classes/**/*.h'
   s.dependency 'Flutter'
   s.dependency 'flutter_baidu_mapapi_base'
-  s.dependency 'BaiduMapKit/Search','7.1.0'
+  s.dependency 'BaiduMapKit/Search','6.6.0'
   s.platform = :ios, '8.0'
   s.static_framework = true
   # Flutter.framework does not contain a i386 slice. Only x86_64 simulators are supported.

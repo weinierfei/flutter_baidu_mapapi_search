@@ -56,7 +56,6 @@
         }
         option.wayPointsArray = [mut copy];
     }
-    option.roadPrefer = [NSString stringWithFormat:@"%ld", self.roadPrefer];
     return option;
 }
 

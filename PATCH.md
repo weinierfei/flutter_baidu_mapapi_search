@@ -36,6 +36,19 @@ SDK 类，引擎销毁即抛 `NoClassDefFoundError` 导致主进程崩溃。
 
 已知取舍：后台引擎自身无法使用检索通道（Flywear 后台任务不使用检索能力，不受影响）。
 
+## iOS 固定使用百度 6.6.0
+
+Flywear 的 iOS 导航固定使用百度 6.6.0：6.6.1 起，没有单独开通「诱导信息」权限的 Key
+收不到转向和引导文字，手表无法显示方向。检索须与导航使用同一版本的底层组件：
+
+- `pubspec.yaml`：base 插件改为依赖同名 fork 的固定提交，避免与官方版本混用；
+- `ios/flutter_baidu_mapapi_search.podspec`：`BaiduMapKit/Search` 由 7.1.0 改为 6.6.0；
+- `ios/Classes/FlutterModels/route/BMFRouteSearch.m`：不再传 `roadPrefer`；
+- `ios/Classes/FlutterModels/bus/BMFBusLineSearch.m`：不再传 `startUid`、`endUid`、`languageType`。
+
+6.6.0 没有这些参数，在 iOS 设置后不生效。Dart 接口和 Android 代码未改动。
+base、map、search 三个插件与 App 的导航组件必须一起升级。
+
 ## 升级指引
 
 升级 `flutter_baidu_mapapi_search` 时：
